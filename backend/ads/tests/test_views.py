@@ -40,7 +40,7 @@ def test_ads_create_view(client, staff_user, product):
 
 
 @pytest.mark.django_db
-def test_product_update_view(client, staff_user, product, advertisement):
+def test_ads_update_view(client, staff_user, product, advertisement):
     client.force_login(staff_user)
     url = reverse("ads:ads_update", kwargs={"pk": advertisement.pk})
     data = {
@@ -56,7 +56,7 @@ def test_product_update_view(client, staff_user, product, advertisement):
 
 
 @pytest.mark.django_db
-def test_product_delete_view(client, staff_user, advertisement):
+def test_ads_delete_view(client, staff_user, advertisement):
     client.force_login(staff_user)
     url = reverse("ads:ads_delete", kwargs={"pk": advertisement.pk})
     response = client.post(url)

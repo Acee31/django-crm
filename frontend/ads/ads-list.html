@@ -12,7 +12,9 @@
             {% for ad in ads %}
             <li class="list-group-item list-group-item-light d-flex justify-content-between">
                 <a href="/ads/{{ ad.pk }}" class="text-decoration-none link-dark">{{ ad.title }}</a>
-                <a href="/ads/{{ ad.pk }}/delete" class="btn btn-danger">Удалить</a>
+                {% if perms.ads.delete_advertisement %}
+                    <a href="/ads/{{ ad.pk }}/delete" class="btn btn-danger">Удалить</a>
+                {% endif %}
             </li>
             {% endfor %}
         </ul>
