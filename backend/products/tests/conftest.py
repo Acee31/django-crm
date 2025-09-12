@@ -1,4 +1,4 @@
-"""Fixtures for tests user app."""
+"""Fixtures for tests products app."""
 
 import pytest
 from django.contrib.auth.models import Permission, User

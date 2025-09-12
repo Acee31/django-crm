@@ -1,4 +1,4 @@
-"""File contains test cases for users views app."""
+"""File contains test cases for products views app."""
 
 import pytest
 from django.urls import reverse

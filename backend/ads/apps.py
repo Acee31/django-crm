@@ -1,0 +1,10 @@
+"""Configuration for ads app (default django file)."""
+
+from django.apps import AppConfig
+
+
+class AdsConfig(AppConfig):
+    """App config for ads app."""
+
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "backend.ads"
