@@ -1,0 +1,12 @@
+"""File contains URL configuration for users app."""
+
+from django.urls import path
+
+from backend.users.views import CustomLoginView, CustomLogoutView
+
+app_name = "users"
+
+urlpatterns = [
+    path("login/", CustomLoginView.as_view(), name="login"),
+    path("logout/", CustomLogoutView.as_view(), name="logout"),
+]
