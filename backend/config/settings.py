@@ -44,6 +44,7 @@ INSTALLED_APPS = [
 
     'backend.users',
     'backend.products',
+    'backend.ads',
 ]
 
 MIDDLEWARE = [

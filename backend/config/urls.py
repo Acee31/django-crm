@@ -24,4 +24,5 @@ urlpatterns = [
     path('', index, name="index"),
     path('users/', include('backend.users.urls')),
     path('products/', include('backend.products.urls')),
+    path('ads/', include('backend.ads.urls')),
 ]
