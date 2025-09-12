@@ -15,7 +15,7 @@ def user(db):
 
 @pytest.fixture
 def staff_user(db):
-    """Create a staff user with all product permissions."""
+    """Create a staff user with all ads permissions."""
     user = User.objects.create_user(
         username="staffuser", password="password", is_staff=True
     )

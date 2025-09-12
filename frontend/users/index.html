@@ -16,17 +16,20 @@
             </div>
         </div>
     {% endif %}
-    <div class="col">
-        <div class="card border-light shadow" style="background: #eee">
-            <div class="card-body">
-                <h5 class="card-title fw-bold">
-                    <a href="/ads/" class="link-dark text-decoration-none">Рекламных компаний</a>
-                </h5>
-                <i class="fas fa-ad float-end"></i>
-                <p class="card-text fw-bold fs-1">{{ advertisements_count }}</p>
+    {% if perms.ads.view_advertisement %}
+        <div class="col">
+            <div class="card border-light shadow" style="background: #eee">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">
+                        <a href="/ads/" class="link-dark text-decoration-none">Рекламных компаний</a>
+                    </h5>
+                    <i class="fas fa-ad float-end"></i>
+                    <p class="card-text fw-bold fs-1">{{ advertisements_count }}</p>
+                </div>
             </div>
         </div>
-    </div>
+    {% endif %}
+
     <div class="col">
         <div class="card border-light shadow" style="background: #eee">
             <div class="card-body">
