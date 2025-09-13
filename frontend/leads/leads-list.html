@@ -2,6 +2,17 @@
 
 {% block content %}
 <h2 class="fw-bold">Лиды</h2>
+
+{% if messages %}
+  <div class="mb-3">
+    {% for message in messages %}
+      <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}" role="alert">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
 <div class="row bg-white px-3 py-3 mx-2 my-5 rounded pb-5 shadow-lg">
     <div class="hstack gap-3 pb-4">
         <a href="/leads/new" class="btn btn-success p-2">Создать</a>
@@ -10,8 +21,10 @@
         <ul class="list-group">
             {% for lead in leads %}
             <li class="list-group-item list-group-item-light d-flex justify-content-between">
-                <a href="/leads/{{ lead.pk }}" class="text-decoration-none link-dark">{{ lead.last_name }} {{ lead.first_name }}</a>
-                <a href="/leads/{{ lead.pk }}/delete" class="btn btn-danger">Удалить</a>
+                <a href="/leads/{{ lead.pk }}" class="text-decoration-none link-dark">{{ lead.full_name }}</a>
+                {% if perms.leads.delete_lead %}
+                    <a href="/leads/{{ lead.pk }}/delete" class="btn btn-danger">Удалить</a>
+                {% endif %}
             </li>
             {% endfor %}
         </ul>

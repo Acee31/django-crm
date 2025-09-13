@@ -9,6 +9,12 @@ from backend.products.models import Product
 class BaseForbidden(PermissionRequiredMixin):
     """Permission mixin."""
 
+    def has_permission(self):
+        """Check login."""
+        if not self.request.user.is_authenticated:
+            return False
+        return super().has_permission()
+
     def handle_no_permission(self):
         """Return human-readable response."""
         return HttpResponseForbidden("You don't have enough permissions.")

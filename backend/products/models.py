@@ -24,4 +24,4 @@ class Product(models.Model):
     )
 
     def __str__(self):
-        return f"pk={self.pk}, title={self.title}"
+        return f"pk={self.pk}, title={self.title} {self.price}"
