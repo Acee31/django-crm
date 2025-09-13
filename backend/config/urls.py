@@ -28,6 +28,8 @@ urlpatterns = [
     path('products/', include('backend.products.urls')),
     path('ads/', include('backend.ads.urls')),
     path('contracts/', include('backend.contracts.urls')),
+    path('leads/', include('backend.leads.urls')),
+    path('customers/', include('backend.customers.urls')),
 ]
 
 if settings.DEBUG:

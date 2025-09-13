@@ -1,6 +1,10 @@
 """File contains custom view for contracts app."""
 
+from django.contrib import messages
+from django.db.models import ProtectedError
+from django.shortcuts import redirect
 from django.urls import reverse, reverse_lazy
+from django.utils.safestring import mark_safe
 from django.views.generic import (
     CreateView,
     DeleteView,
@@ -35,7 +39,7 @@ class ContractUpdateView(BaseContractsView, UpdateView):
     permission_required = "contracts.change_contract"
 
     def get_success_url(self):
-        """Determine the URL to redirect to after successful product update."""
+        """Determine the URL to redirect to after successful contract update."""
         return reverse(
             "contracts:contracts_detail",
             kwargs={"pk": self.object.pk},
@@ -57,3 +61,20 @@ class ContractDeleteView(BaseContractsView, DeleteView):
     template_action = "delete"
     permission_required = "contracts.delete_contract"
     success_url = reverse_lazy("contracts:contracts_list")
+
+    def post(self, request, *args, **kwargs):
+        """Handle POST request for deleting a contract."""
+        self.object = self.get_object()
+        try:
+            return super().post(request, *args, **kwargs)
+        except ProtectedError:
+            customers = self.object.customers.all()
+            customers_list = ", ".join([f"<strong>{c.pk}</strong>" for c in customers])
+            messages.error(
+                request,
+                message=mark_safe(
+                    f"Cannot delete contract <strong>{self.object.title}</strong> "
+                    f"because there are customers {customers_list} referencing it."
+                ),
+            )
+            return redirect(self.success_url)

@@ -69,7 +69,6 @@ def test_permission_required(client, user, advertisement):
     client.force_login(user)
 
     urls = [
-        reverse("ads:ads_list"),
         reverse("ads:ads_detail", kwargs={"pk": advertisement.pk}),
         reverse("ads:ads_create"),
         reverse("ads:ads_update", kwargs={"pk": advertisement.pk}),

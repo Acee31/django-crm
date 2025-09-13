@@ -10,6 +10,7 @@ from django.views.generic import (
 )
 
 from backend.ads.mixins import BaseAdsView
+from backend.ads.models import Advertisement
 
 
 class AdsListView(BaseAdsView, ListView):
@@ -17,7 +18,7 @@ class AdsListView(BaseAdsView, ListView):
 
     template_action = "list"
     context_object_name = "ads"
-    permission_required = "ads.view_advertisement"
+    permission_required = ()
 
 
 class AdsDetailView(BaseAdsView, DetailView):
@@ -35,7 +36,7 @@ class AdsUpdateView(BaseAdsView, UpdateView):
     permission_required = "ads.change_advertisement"
 
     def get_success_url(self):
-        """Determine the URL to redirect to after successful product update."""
+        """Determine the URL to redirect to after successful ads update."""
         return reverse(
             "ads:ads_detail",
             kwargs={"pk": self.object.pk},
@@ -57,3 +58,19 @@ class AdsDeleteView(BaseAdsView, DeleteView):
     template_action = "delete"
     permission_required = "ads.delete_advertisement"
     success_url = reverse_lazy("ads:ads_list")
+
+
+class AdsStatisticView(BaseAdsView, ListView):
+    """View to watch ads statistic."""
+
+    template_action = "statistic"
+    context_object_name = "ads"
+    permission_required = ()
+
+    def get_queryset(self):
+        """Return custom queryset."""
+        return (
+            Advertisement.objects.all()
+            .select_related("product")
+            .prefetch_related("leads")
+        )

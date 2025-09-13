@@ -7,6 +7,7 @@ from backend.ads.views import (
     AdsDeleteView,
     AdsDetailView,
     AdsListView,
+    AdsStatisticView,
     AdsUpdateView,
 )
 
@@ -18,4 +19,5 @@ urlpatterns = [
     path("<int:pk>/", AdsDetailView.as_view(), name="ads_detail"),
     path("<int:pk>/edit/", AdsUpdateView.as_view(), name="ads_update"),
     path("<int:pk>/delete/", AdsDeleteView.as_view(), name="ads_delete"),
+    path("statistic/", AdsStatisticView.as_view(), name="ads_statistic"),
 ]
